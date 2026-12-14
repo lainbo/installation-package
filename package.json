@@ -3,9 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "deploy": "pnpm build && node scripts/run-cf.mjs deploy ./dist",
     "lint:fix": "eslint . --fix",
     "clear": "rimraf node_modules&&pnpm i",
     "stable-up": "taze -w -I",
