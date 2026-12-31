@@ -85,7 +85,7 @@
             <a-button type="primary" :disabled="!!searchText">开始批量下载</a-button>
           </a-popconfirm>
           <a-button v-else type="primary" @click="batchDownload">
-            继续下载之后的{{ formData.data.downloadNum }}个链接
+            继续下载之后的{{ downLoadArr[currentDownLoadIndex]?.length }}个链接
           </a-button>
         </div>
         <h2 class="mt-400px flex justify-center lt-xl:hidden">
@@ -144,15 +144,14 @@ const startDownload = ref(false) // 是否开始下载
 
 const currentDownLoadIndex = ref(0) // 当前下载到第几组
 
-// 动态下载数据分组
-// 二维数组，根据form表单数据动态分出多组数据
-const downLoadArr = computed(() => {
-  const arr = calcTableData.value.slice(formData.data.fromNum - 1)
-  return chunk(arr, formData.data.downloadNum)
-})
+// 下载数据分组
+// 二维数组，开始批量下载时根据form表单数据分好组，下载途中搜索不会影响剩余的分组
+const downLoadArr = ref([])
 
 // 开始批量下载
 function startBatchDownload() {
+  const arr = calcTableData.value.slice(formData.data.fromNum - 1)
+  downLoadArr.value = chunk(arr, formData.data.downloadNum)
   startDownload.value = true
   batchDownload()
 }
